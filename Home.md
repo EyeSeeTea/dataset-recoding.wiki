@@ -73,5 +73,10 @@ These are the details:
  - core: One file where all the mini factories declared to consumed the dhis2 api endpoints are declared. 
 
 #Endpoints
+In order to deal with the data the app consumes some endpoints:
 
+ - **/api/24/dataSets/**: Required to get de datasets and the organisation units related to those datasets.
+ - **/api/24/dataValues.json**: Required to delete the datavalues from the current configuration.
+ - **/api/24/categoryCombos/:id.json**: Required to find out the new UID for the category option combination.
+ - **/api/24/dataValueSets**: Required to POST new values into the dataset.
 #Dependencies
