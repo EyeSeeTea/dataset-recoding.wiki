@@ -79,4 +79,35 @@ In order to deal with the data the app consumes some endpoints:
  - **/api/24/dataValues.json**: Required to delete the datavalues from the current configuration.
  - **/api/24/categoryCombos/:id.json**: Required to find out the new UID for the category option combination.
  - **/api/24/dataValueSets**: Required to POST new values into the dataset.
+
+The way these endpoints are used is quite straight forward, the only one that requires some explanation is the **categoryCombos**.
+
+In DHIS2:
+
+```
+1 categoryCombo  < N categories  < N options
+```
+
+Each dataset is associated with 1 categoryCombo as a part of its structure. Once you change the selected option for one the categories inside that categoryCombo you're changing the UID of the attributeCombo for that dataset.
+
+In order to find out which categoryComboOption UID is the right one for you after updating the attributes you will ask this endpoint for every categoryComboOption combination and look for the one that contains every UID for every category in that combo.
+
 #Dependencies
+
+Since this app has a huge resemblance with the data-entry app our code reuses some their functions in order to:
+
+ - Prepare metadata
+ - Check if every input has been selected
+ - Load form into markup
+ - Load datavalues into form
+
+It would be great to remove this dependency but I would required to implement quite a lot of code.
+The files that are imported are:
+ - dhis-web-dataentry/javascript/form.js (which requires)
+    - dhis-web-dataentry/javascript/entry.js
+    - dhis-web-commons/javascripts/commons.js
+    - dhis-web-commons/javascripts/dhis2/dhis2.storage.js
+    - dhis-web-commons/javascripts/dhis2/dhis2.storage.idb.js
+    - dhis-web-commons/javascripts/dhis2/dhis2.storage.ls.js
+    - dhis-web-commons/javascripts/dhis2/dhis2.storage.memory.js
+    - dhis-web-commons/javascripts/dhis2/dhis2.storage.ss.js
