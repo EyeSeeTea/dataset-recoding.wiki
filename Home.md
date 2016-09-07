@@ -67,7 +67,10 @@ These are the details:
  - languages: The folder where there is 1 file per language, every translatable string must be here.
 
  - include: Libraries included in the app (angular, bootstrap,jquery)
- - 
+ - img: Resources folder
+ - directives: Angular.js directives, useful for reusing html components and dealing with common dhis stuff.
+ - modules: The app module, which includes a controller and its view. In the controller the functions attached to the angular scope are the ones invoked from the view and the rest of the functions (declared with **var**) are kept as private to the module.
+ - core: One file where all the mini factories declared to consumed the dhis2 api endpoints are declared. 
 
 #Endpoints
 
