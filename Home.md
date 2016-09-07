@@ -15,6 +15,60 @@ The process goes like this:
  
 #Structure
 
+Dataset-recoding is a javascript app made for dhis2 that uses the following technologies:
+ - html/css: uses bootstrap3 for the markup
+ - angular.js: gives the app a general structure.
+ - jquery: required for some DOM interaction
+ - endpoints: dhis2 api to retrieve, delete and post data
+
+The file structure of the app goes like this:
+
+```
+	├── app.js
+	├── core
+	│   └── dhis2Api.js
+	├── dhis.js
+	├── directives
+	│   ├── authorization
+	│   ├── header
+	│   ├── loader
+	│   ├── menu
+	│   ├── messages
+	│   ├── modaldialogbox
+	│   ├── progressBar
+	│   └── treeorganisationunit
+	├── img
+	│   ├── nrc_logo.gif
+	│   └── nrc_squared_logo.png
+	├── include
+	│   ├── angular-1.3.7
+	│   ├── angular.treeview
+	│   ├── bootstrap-3.3.1-dist
+	│   └── jquery
+	├── index.html
+	├── languages
+	│   └── en.json
+	├── manifest.webapp
+	├── modules
+	│   └── datasetRecoding
+	│       ├── datasetRecodingController.js
+	│       └── datasetRecodingView.html
+	└── README.md
+```
+
+These are the details:
+
+ - manifest.webapp: Is a text file that serves the metadata of the app to the dhis2 server once the app has been installed. Includes app name, logo, and so.
+
+ - index.html: The main file where all the resources (external js, css, libraries) are imported. Some global initialization is done here too.
+
+ - app.js: The angular file where the navigation inside the module is configured, i18N is also prepared here.
+
+ - languages: The folder where there is 1 file per language, every translatable string must be here.
+
+ - include: Libraries included in the app (angular, bootstrap,jquery)
+ - 
+
 #Endpoints
 
 #Dependencies
